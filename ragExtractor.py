@@ -3,45 +3,71 @@ import csv
 import json
 import logging
 import time
+import sys
+from pathlib import Path
 from typing import List, Dict, Optional, Set, Tuple
-from dotenv import load_dotenv
 import openai
 import chromadb
 from chromadb.utils import embedding_functions
 
-# Load environment variables from .env file
-load_dotenv()
+# Add src to path for imports
+sys.path.insert(0, str(Path(__file__).parent / "src"))
+
+from utils.config import load_config, ConfigurationError
+from utils.logging import setup_logging
+from utils.validation import InputValidator, validate_api_key
 
 # --- 1. CONFIGURACIÓN ---
 
-# Configura el logging con formato mejorado
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(levelname)s - %(funcName)s:%(lineno)d - %(message)s',
-    handlers=[
-        logging.FileHandler("rag_extractor.log"),
-        logging.StreamHandler()
-    ]
-)
+def initialize_logging_and_config():
+    """Initialize logging and load configuration."""
+    try:
+        # Load configuration
+        config = load_config()
+        
+        # Setup logging
+        setup_logging(
+            log_level=config.log_level,
+            log_dir=config.directories.logs,
+            console_output=True,
+            file_output=True
+        )
+        
+        logger = logging.getLogger(__name__)
+        logger.info("RAG Extractor initialized with secure configuration")
+        
+        return config, logger
+        
+    except ConfigurationError as e:
+        print(f"❌ Configuration Error: {e.message}")
+        if e.suggestions:
+            print("Suggestions:")
+            for suggestion in e.suggestions:
+                print(f"  - {suggestion}")
+        sys.exit(1)
+    except Exception as e:
+        print(f"❌ Failed to initialize: {e}")
+        sys.exit(1)
 
-logger = logging.getLogger(__name__)
+# Initialize configuration and logging
+config, logger = initialize_logging_and_config()
 
 # --- Configuración de ChromaDB y el Modelo de Embedding ---
-CHROMA_HOST = os.getenv('CHROMA_HOST', 'localhost')  # Default to localhost
-CHROMA_PORT = int(os.getenv('CHROMA_PORT', '8000'))
-COLLECTION_NAME = os.getenv('COLLECTION_NAME', 'entrevistas_podcast')
-EMBEDDING_MODEL = os.getenv('EMBEDDING_MODEL', 'paraphrase-multilingual-MiniLM-L12-v2')
+CHROMA_HOST = config.chromadb.host
+CHROMA_PORT = config.chromadb.port
+COLLECTION_NAME = config.chromadb.collection_name
+EMBEDDING_MODEL = config.chromadb.embedding_model
 
 # --- Configuración de OpenAI ---
-OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
-OPENAI_MODEL = os.getenv('OPENAI_MODEL', 'gpt-4o-mini')
+OPENAI_API_KEY = config.openai.api_key
+OPENAI_MODEL = config.openai.chat_model
 
 # --- Configuración de Salida ---
-OUTPUT_CSV_FILE = os.getenv('OUTPUT_CSV_FILE', 'hallazgos_entrevistas.csv')
+OUTPUT_CSV_FILE = config.rag.output_csv_file
 
 # --- Configuración de Rate Limiting ---
-REQUEST_DELAY = float(os.getenv('REQUEST_DELAY', '1.0'))  # Delay between API calls in seconds
-MAX_RETRIES = int(os.getenv('MAX_RETRIES', '3'))
+REQUEST_DELAY = config.rag.request_delay
+MAX_RETRIES = config.openai.max_retries
 
 
 # --- 2. EL PROMPT MAESTRO (MEJORADO) ---
@@ -90,9 +116,11 @@ def validate_configuration() -> bool:
     """
     logger.info("Validando configuración...")
     
-    if not OPENAI_API_KEY:
-        logger.error("❌ OPENAI_API_KEY no está configurada en las variables de entorno.")
-        logger.error("Por favor, añádela a tu archivo .env o configúrala como variable de entorno.")
+    # Validate API key format
+    is_valid, error = validate_api_key(OPENAI_API_KEY, "OpenAI")
+    if not is_valid:
+        logger.error(f"❌ {error}")
+        logger.error("Por favor, configura una clave API válida en tu archivo .env")
         return False
     
     logger.info("✓ Variables de entorno validadas correctamente.")

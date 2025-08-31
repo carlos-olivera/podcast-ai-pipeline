@@ -1,11 +1,50 @@
+# Core Dependencies
 # OpenAI official SDK (v1+ API)
 openai>=1.40.0,<2.0.0
 
-# Env vars from .env file
+# Environment variable management
 python-dotenv>=1.0.1
 
 # Progress bars
 tqdm>=4.66.0
 
-# Read audio duration from .m4a without ffmpeg
+# Audio file metadata reading
 mutagen>=1.47.0
+
+# Text Processing Dependencies
+# LangChain for text splitting
+langchain>=0.1.0
+
+# Vector Database Dependencies
+# ChromaDB for vector storage
+chromadb>=0.4.0
+
+# Sentence transformers for embeddings
+sentence-transformers>=2.2.0
+
+# Data Processing Dependencies
+# For CSV handling (built into Python, but explicit for clarity)
+# csv - built-in
+
+# Validation and Security Dependencies
+# For MIME type detection (built into Python)
+# mimetypes - built-in
+
+# For path handling (built into Python)
+# pathlib - built-in
+
+# For regular expressions (built into Python)
+# re - built-in
+
+# Optional Dependencies for Enhanced Features
+# For better JSON handling
+# json - built-in
+
+# For advanced logging
+# logging - built-in
+
+# For type hints
+typing-extensions>=4.0.0
+
+# For dataclasses (Python 3.7+)
+# dataclasses - built-in for Python 3.7+
