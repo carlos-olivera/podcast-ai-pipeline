@@ -1,0 +1,7 @@
+.env
+logs/
+input_audio/
+chunked_text/
+output_text/
+.tmp_chunks/
+output_text/

@@ -1,0 +1,132 @@
+2025-08-31 09:59:02,295 - INFO - --- Iniciando el script de vectorización ---
+2025-08-31 09:59:02,295 - INFO - Intentando conectar a ChromaDB en 192.168.50.139:8000...
+2025-08-31 09:59:02,338 - INFO - Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+2025-08-31 09:59:02,624 - ERROR - Error al conectar con ChromaDB: Could not connect to a Chroma server. Are you sure it is running?
+2025-08-31 09:59:02,624 - ERROR - Asegúrate de que el servidor de ChromaDB esté corriendo y accesible en la IP y puerto especificados.
+2025-08-31 10:05:07,641 - INFO - --- Iniciando el script de vectorización ---
+2025-08-31 10:05:07,641 - INFO - ✓ Directorio validado. Se encontraron 25 archivos .txt para procesar.
+2025-08-31 10:05:07,641 - INFO - Intento de conexión 1/3 a ChromaDB en 192.168.50.139:8000...
+2025-08-31 10:05:07,683 - INFO - Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+2025-08-31 10:05:07,754 - INFO - HTTP Request: GET http://192.168.50.139:8000/api/v2/auth/identity "HTTP/1.1 200 OK"
+2025-08-31 10:05:07,754 - INFO - Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+2025-08-31 10:05:07,809 - INFO - HTTP Request: GET http://192.168.50.139:8000/api/v2/tenants/default_tenant "HTTP/1.1 200 OK"
+2025-08-31 10:05:07,827 - INFO - HTTP Request: GET http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database "HTTP/1.1 200 OK"
+2025-08-31 10:05:07,858 - INFO - HTTP Request: GET http://192.168.50.139:8000/api/v2/heartbeat "HTTP/1.1 200 OK"
+2025-08-31 10:05:07,858 - INFO - ✓ Conexión exitosa. Heartbeat: 1756649108008427404
+2025-08-31 10:05:07,865 - INFO - HTTP Request: GET http://192.168.50.139:8000/api/v2/version "HTTP/1.1 200 OK"
+2025-08-31 10:05:07,865 - INFO - ✓ Versión del servidor ChromaDB: 1.0.0
+2025-08-31 10:05:07,865 - INFO - Cargando función de embedding con modelo: 'paraphrase-multilingual-MiniLM-L12-v2'...
+2025-08-31 10:05:49,579 - INFO - Load pretrained SentenceTransformer: paraphrase-multilingual-MiniLM-L12-v2
+2025-08-31 10:06:48,795 - INFO - ✓ Función de embedding cargada correctamente. Dimensión del vector: 384
+2025-08-31 10:06:49,110 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections "HTTP/1.1 200 OK"
+2025-08-31 10:06:49,117 - INFO - ✓ Colección 'entrevistas_podcast' asegurada en ChromaDB.
+2025-08-31 10:06:49,207 - INFO - HTTP Request: GET http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/count "HTTP/1.1 200 OK"
+2025-08-31 10:06:49,209 - INFO - Documentos actuales en la colección: 0
+2025-08-31 10:06:49,209 - INFO - Procesando archivo: 'Google No Entendió el Diseño La Lección de Typeform para Ganar en Tiempos de IA_compressed.txt'
+2025-08-31 10:06:49,210 - INFO - Se encontraron 46 chunks en el archivo 'Google No Entendió el Diseño La Lección de Typeform para Ganar en Tiempos de IA_compressed.txt'
+2025-08-31 10:06:49,651 - INFO - HTTP Request: GET http://192.168.50.139:8000/api/v2/pre-flight-checks "HTTP/1.1 200 OK"
+2025-08-31 10:06:49,935 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:06:49,939 - INFO - ✓ Éxito: Se añadieron 46 chunks del archivo 'Google No Entendió el Diseño La Lección de Typeform para Ganar en Tiempos de IA_compressed.txt' a la colección.
+2025-08-31 10:06:49,940 - INFO - Procesando archivo: 'Cómo Construí un Banco con +10,000,000 de Clientes (Vale +$2,7B) en La Crisis de Argentina, CEO Uala_compressed.txt'
+2025-08-31 10:06:49,942 - INFO - Se encontraron 87 chunks en el archivo 'Cómo Construí un Banco con +10,000,000 de Clientes (Vale +$2,7B) en La Crisis de Argentina, CEO Uala_compressed.txt'
+2025-08-31 10:06:51,232 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:06:51,234 - INFO - ✓ Éxito: Se añadieron 87 chunks del archivo 'Cómo Construí un Banco con +10,000,000 de Clientes (Vale +$2,7B) en La Crisis de Argentina, CEO Uala_compressed.txt' a la colección.
+2025-08-31 10:06:51,235 - INFO - Procesando archivo: 'De Un Pueblito Mexicano a Ser El Cerebro IA de Replit (en Silicon Valley)_compressed.txt'
+2025-08-31 10:06:51,236 - INFO - Se encontraron 76 chunks en el archivo 'De Un Pueblito Mexicano a Ser El Cerebro IA de Replit (en Silicon Valley)_compressed.txt'
+2025-08-31 10:06:52,335 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:06:52,338 - INFO - ✓ Éxito: Se añadieron 76 chunks del archivo 'De Un Pueblito Mexicano a Ser El Cerebro IA de Replit (en Silicon Valley)_compressed.txt' a la colección.
+2025-08-31 10:06:52,338 - INFO - Procesando archivo: 'El ChatGPT Creativo (Krea AI) De 2 Años Sin Ventas a Ser Amenaza de Canva y Photoshop_compressed.txt'
+2025-08-31 10:06:52,340 - INFO - Se encontraron 102 chunks en el archivo 'El ChatGPT Creativo (Krea AI) De 2 Años Sin Ventas a Ser Amenaza de Canva y Photoshop_compressed.txt'
+2025-08-31 10:06:53,897 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:06:53,900 - INFO - ✓ Éxito: Se añadieron 102 chunks del archivo 'El ChatGPT Creativo (Krea AI) De 2 Años Sin Ventas a Ser Amenaza de Canva y Photoshop_compressed.txt' a la colección.
+2025-08-31 10:06:53,900 - INFO - Procesando archivo: 'ElevenLabs El Agente IA que Rechazó Y Combinator y Conquistó Silicon Valley_compressed.txt'
+2025-08-31 10:06:53,902 - INFO - Se encontraron 80 chunks en el archivo 'ElevenLabs El Agente IA que Rechazó Y Combinator y Conquistó Silicon Valley_compressed.txt'
+2025-08-31 10:06:55,028 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:06:55,031 - INFO - ✓ Éxito: Se añadieron 80 chunks del archivo 'ElevenLabs El Agente IA que Rechazó Y Combinator y Conquistó Silicon Valley_compressed.txt' a la colección.
+2025-08-31 10:06:55,032 - INFO - Procesando archivo: 'De 0 a $1M Cómo Funciona Internamente Una Startup de IA de Y Combinator   Nico Diaz, Domu AI_compressed.txt'
+2025-08-31 10:06:55,035 - INFO - Se encontraron 59 chunks en el archivo 'De 0 a $1M Cómo Funciona Internamente Una Startup de IA de Y Combinator   Nico Diaz, Domu AI_compressed.txt'
+2025-08-31 10:06:55,915 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:06:55,917 - INFO - ✓ Éxito: Se añadieron 59 chunks del archivo 'De 0 a $1M Cómo Funciona Internamente Una Startup de IA de Y Combinator   Nico Diaz, Domu AI_compressed.txt' a la colección.
+2025-08-31 10:06:55,918 - INFO - Procesando archivo: '20 Años para Arreglar el Mercado Más Roto de LatAm Comprar y Vender una Casa   Habi_compressed.txt'
+2025-08-31 10:06:55,920 - INFO - Se encontraron 67 chunks en el archivo '20 Años para Arreglar el Mercado Más Roto de LatAm Comprar y Vender una Casa   Habi_compressed.txt'
+2025-08-31 10:06:57,548 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:06:57,551 - INFO - ✓ Éxito: Se añadieron 67 chunks del archivo '20 Años para Arreglar el Mercado Más Roto de LatAm Comprar y Vender una Casa   Habi_compressed.txt' a la colección.
+2025-08-31 10:06:57,551 - INFO - Procesando archivo: 'El Inversionista de Silicon Valley Confié en Un Mexicano de 20 años y Gané (Me Llamaron Loco)_compressed.txt'
+2025-08-31 10:06:57,553 - INFO - Se encontraron 69 chunks en el archivo 'El Inversionista de Silicon Valley Confié en Un Mexicano de 20 años y Gané (Me Llamaron Loco)_compressed.txt'
+2025-08-31 10:06:58,664 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:06:58,667 - INFO - ✓ Éxito: Se añadieron 69 chunks del archivo 'El Inversionista de Silicon Valley Confié en Un Mexicano de 20 años y Gané (Me Llamaron Loco)_compressed.txt' a la colección.
+2025-08-31 10:06:58,667 - INFO - Procesando archivo: 'Doctor en IA El Error #1 al Implementar IA en Un Negocio (OpenAI o Deepseek No Es Suficiente)_compressed.txt'
+2025-08-31 10:06:58,669 - INFO - Se encontraron 57 chunks en el archivo 'Doctor en IA El Error #1 al Implementar IA en Un Negocio (OpenAI o Deepseek No Es Suficiente)_compressed.txt'
+2025-08-31 10:06:59,587 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:06:59,589 - INFO - ✓ Éxito: Se añadieron 57 chunks del archivo 'Doctor en IA El Error #1 al Implementar IA en Un Negocio (OpenAI o Deepseek No Es Suficiente)_compressed.txt' a la colección.
+2025-08-31 10:06:59,590 - INFO - Procesando archivo: 'Pelea Multimillonaria Silicon Valley No es por Usuarios, es Por Ingenieros Meta vs OpenAI vs Apple_compressed.txt'
+2025-08-31 10:06:59,591 - INFO - Se encontraron 94 chunks en el archivo 'Pelea Multimillonaria Silicon Valley No es por Usuarios, es Por Ingenieros Meta vs OpenAI vs Apple_compressed.txt'
+2025-08-31 10:07:00,933 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:07:00,937 - INFO - ✓ Éxito: Se añadieron 94 chunks del archivo 'Pelea Multimillonaria Silicon Valley No es por Usuarios, es Por Ingenieros Meta vs OpenAI vs Apple_compressed.txt' a la colección.
+2025-08-31 10:07:00,937 - INFO - Procesando archivo: 'Freddy Vega Los Cambios Que Hice Para Usar IA En Mi Negocio (Platzi)_compressed.txt'
+2025-08-31 10:07:00,939 - INFO - Se encontraron 93 chunks en el archivo 'Freddy Vega Los Cambios Que Hice Para Usar IA En Mi Negocio (Platzi)_compressed.txt'
+2025-08-31 10:07:02,192 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:07:02,195 - INFO - ✓ Éxito: Se añadieron 93 chunks del archivo 'Freddy Vega Los Cambios Que Hice Para Usar IA En Mi Negocio (Platzi)_compressed.txt' a la colección.
+2025-08-31 10:07:02,196 - INFO - Procesando archivo: 'La Próxima Gran Startup con IA Qué Busca el Ex CFO de Mercado Libre_compressed.txt'
+2025-08-31 10:07:02,197 - INFO - Se encontraron 55 chunks en el archivo 'La Próxima Gran Startup con IA Qué Busca el Ex CFO de Mercado Libre_compressed.txt'
+2025-08-31 10:07:03,009 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:07:03,011 - INFO - ✓ Éxito: Se añadieron 55 chunks del archivo 'La Próxima Gran Startup con IA Qué Busca el Ex CFO de Mercado Libre_compressed.txt' a la colección.
+2025-08-31 10:07:03,011 - INFO - Procesando archivo: 'Marketing para Modelos de IA (ChatGPT, Gemini) Explicado por Un Experto de Silicon Valley_compressed.txt'
+2025-08-31 10:07:03,013 - INFO - Se encontraron 92 chunks en el archivo 'Marketing para Modelos de IA (ChatGPT, Gemini) Explicado por Un Experto de Silicon Valley_compressed.txt'
+2025-08-31 10:07:04,369 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:07:04,372 - INFO - ✓ Éxito: Se añadieron 92 chunks del archivo 'Marketing para Modelos de IA (ChatGPT, Gemini) Explicado por Un Experto de Silicon Valley_compressed.txt' a la colección.
+2025-08-31 10:07:04,373 - INFO - Procesando archivo: 'Experta en Agentes IA Así Funciona Tu Próximo “Empleado” Digital_compressed.txt'
+2025-08-31 10:07:04,374 - INFO - Se encontraron 70 chunks en el archivo 'Experta en Agentes IA Así Funciona Tu Próximo “Empleado” Digital_compressed.txt'
+2025-08-31 10:07:05,548 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:07:05,551 - INFO - ✓ Éxito: Se añadieron 70 chunks del archivo 'Experta en Agentes IA Así Funciona Tu Próximo “Empleado” Digital_compressed.txt' a la colección.
+2025-08-31 10:07:05,551 - INFO - Procesando archivo: 'Hey Banco El Banco Mexicano Que Usa Inteligencia Artificial Hace 5 Años   Manuel Rivero Zambrano_compressed.txt'
+2025-08-31 10:07:05,555 - INFO - Se encontraron 56 chunks en el archivo 'Hey Banco El Banco Mexicano Que Usa Inteligencia Artificial Hace 5 Años   Manuel Rivero Zambrano_compressed.txt'
+2025-08-31 10:07:06,460 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:07:06,462 - INFO - ✓ Éxito: Se añadieron 56 chunks del archivo 'Hey Banco El Banco Mexicano Que Usa Inteligencia Artificial Hace 5 Años   Manuel Rivero Zambrano_compressed.txt' a la colección.
+2025-08-31 10:07:06,462 - INFO - Procesando archivo: 'Director de Tecnología de KAVAK Cómo IA da Superpoderes al Trabajo Manual (Ejemplos Reales)_compressed.txt'
+2025-08-31 10:07:06,463 - INFO - Se encontraron 73 chunks en el archivo 'Director de Tecnología de KAVAK Cómo IA da Superpoderes al Trabajo Manual (Ejemplos Reales)_compressed.txt'
+2025-08-31 10:07:07,550 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:07:07,552 - INFO - ✓ Éxito: Se añadieron 73 chunks del archivo 'Director de Tecnología de KAVAK Cómo IA da Superpoderes al Trabajo Manual (Ejemplos Reales)_compressed.txt' a la colección.
+2025-08-31 10:07:07,553 - INFO - Procesando archivo: 'El Problema que Más Dinero No Puede Resolver Elegir El Mejor Modelo de Negocio Correcto_compressed.txt'
+2025-08-31 10:07:07,555 - INFO - Se encontraron 58 chunks en el archivo 'El Problema que Más Dinero No Puede Resolver Elegir El Mejor Modelo de Negocio Correcto_compressed.txt'
+2025-08-31 10:07:08,406 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:07:08,409 - INFO - ✓ Éxito: Se añadieron 58 chunks del archivo 'El Problema que Más Dinero No Puede Resolver Elegir El Mejor Modelo de Negocio Correcto_compressed.txt' a la colección.
+2025-08-31 10:07:08,409 - INFO - Procesando archivo: 'Llegó a EEUU Sin Saber Inglés y Hoy su IA Vale $200 Millones_compressed.txt'
+2025-08-31 10:07:08,411 - INFO - Se encontraron 95 chunks en el archivo 'Llegó a EEUU Sin Saber Inglés y Hoy su IA Vale $200 Millones_compressed.txt'
+2025-08-31 10:07:09,888 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:07:09,891 - INFO - ✓ Éxito: Se añadieron 95 chunks del archivo 'Llegó a EEUU Sin Saber Inglés y Hoy su IA Vale $200 Millones_compressed.txt' a la colección.
+2025-08-31 10:07:09,892 - INFO - Procesando archivo: 'Cómo Construí una App con +7,400,000 de Usuarios en una Crisis Económica🇻🇪 CEO de Cashea_compressed.txt'
+2025-08-31 10:07:09,894 - INFO - Se encontraron 70 chunks en el archivo 'Cómo Construí una App con +7,400,000 de Usuarios en una Crisis Económica🇻🇪 CEO de Cashea_compressed.txt'
+2025-08-31 10:07:10,877 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:07:10,879 - INFO - ✓ Éxito: Se añadieron 70 chunks del archivo 'Cómo Construí una App con +7,400,000 de Usuarios en una Crisis Económica🇻🇪 CEO de Cashea_compressed.txt' a la colección.
+2025-08-31 10:07:10,880 - INFO - Procesando archivo: 'Emprendedor Serial  He Fundado 16 Empresas” Cómo Detectar Oportunidades Ocultas Antes Que Todos_compressed.txt'
+2025-08-31 10:07:10,881 - INFO - Se encontraron 76 chunks en el archivo 'Emprendedor Serial  He Fundado 16 Empresas” Cómo Detectar Oportunidades Ocultas Antes Que Todos_compressed.txt'
+2025-08-31 10:07:12,001 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:07:12,003 - INFO - ✓ Éxito: Se añadieron 76 chunks del archivo 'Emprendedor Serial  He Fundado 16 Empresas” Cómo Detectar Oportunidades Ocultas Antes Que Todos_compressed.txt' a la colección.
+2025-08-31 10:07:12,003 - INFO - Procesando archivo: 'CEO de 23 Años que Consiguió $100 MILLONES  ¡No Importan Tus Títulos Ni Contactos!_compressed.txt'
+2025-08-31 10:07:12,005 - INFO - Se encontraron 88 chunks en el archivo 'CEO de 23 Años que Consiguió $100 MILLONES  ¡No Importan Tus Títulos Ni Contactos!_compressed.txt'
+2025-08-31 10:07:13,231 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:07:13,234 - INFO - ✓ Éxito: Se añadieron 88 chunks del archivo 'CEO de 23 Años que Consiguió $100 MILLONES  ¡No Importan Tus Títulos Ni Contactos!_compressed.txt' a la colección.
+2025-08-31 10:07:13,234 - INFO - Procesando archivo: 'Director de Ventas de 3 Unicornios en Silicon Valley Cómo Vender SaaS desde 0_compressed.txt'
+2025-08-31 10:07:13,236 - INFO - Se encontraron 72 chunks en el archivo 'Director de Ventas de 3 Unicornios en Silicon Valley Cómo Vender SaaS desde 0_compressed.txt'
+2025-08-31 10:07:14,347 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:07:14,348 - INFO - ✓ Éxito: Se añadieron 72 chunks del archivo 'Director de Ventas de 3 Unicornios en Silicon Valley Cómo Vender SaaS desde 0_compressed.txt' a la colección.
+2025-08-31 10:07:14,349 - INFO - Procesando archivo: 'Fiebre del ORO IA Google AI vs Open AI, Veo 3, Claude Opus 4 y Agentes   Silicon Salsa_compressed.txt'
+2025-08-31 10:07:14,350 - INFO - Se encontraron 87 chunks en el archivo 'Fiebre del ORO IA Google AI vs Open AI, Veo 3, Claude Opus 4 y Agentes   Silicon Salsa_compressed.txt'
+2025-08-31 10:07:15,712 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:07:15,715 - INFO - ✓ Éxito: Se añadieron 87 chunks del archivo 'Fiebre del ORO IA Google AI vs Open AI, Veo 3, Claude Opus 4 y Agentes   Silicon Salsa_compressed.txt' a la colección.
+2025-08-31 10:07:15,715 - INFO - Procesando archivo: 'Crecí Mi Empresa a USD 2.2 BILLONES y Mi Vida Colapso Por Esto   Roger Laughlin_compressed.txt'
+2025-08-31 10:07:15,717 - INFO - Se encontraron 84 chunks en el archivo 'Crecí Mi Empresa a USD 2.2 BILLONES y Mi Vida Colapso Por Esto   Roger Laughlin_compressed.txt'
+2025-08-31 10:07:16,935 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:07:16,938 - INFO - ✓ Éxito: Se añadieron 84 chunks del archivo 'Crecí Mi Empresa a USD 2.2 BILLONES y Mi Vida Colapso Por Esto   Roger Laughlin_compressed.txt' a la colección.
+2025-08-31 10:07:16,939 - INFO - Procesando archivo: 'Klar Recaudaron $190 MILLONES Para Construir el Banco Que México Nunca Tuvo_compressed.txt'
+2025-08-31 10:07:16,941 - INFO - Se encontraron 63 chunks en el archivo 'Klar Recaudaron $190 MILLONES Para Construir el Banco Que México Nunca Tuvo_compressed.txt'
+2025-08-31 10:07:18,189 - INFO - HTTP Request: POST http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/add "HTTP/1.1 201 Created"
+2025-08-31 10:07:18,191 - INFO - ✓ Éxito: Se añadieron 63 chunks del archivo 'Klar Recaudaron $190 MILLONES Para Construir el Banco Que México Nunca Tuvo_compressed.txt' a la colección.
+2025-08-31 10:07:18,207 - INFO - HTTP Request: GET http://192.168.50.139:8000/api/v2/tenants/default_tenant/databases/default_database/collections/27ca6c11-5a9b-42bf-93ea-03fed0673d6b/count "HTTP/1.1 200 OK"
+2025-08-31 10:07:18,208 - INFO - ============================================================
+2025-08-31 10:07:18,209 - INFO - RESUMEN DE VECTORIZACIÓN:
+2025-08-31 10:07:18,209 - INFO - - Archivos procesados exitosamente: 25/25
+2025-08-31 10:07:18,209 - INFO - - Total de chunks añadidos en esta ejecución: 1869
+2025-08-31 10:07:18,209 - INFO - - Total de documentos en la colección: 1869
+2025-08-31 10:07:18,209 - INFO - --- Proceso de vectorización completado ---

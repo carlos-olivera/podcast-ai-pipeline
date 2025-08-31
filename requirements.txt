@@ -1,0 +1,11 @@
+# OpenAI official SDK (v1+ API)
+openai>=1.40.0,<2.0.0
+
+# Env vars from .env file
+python-dotenv>=1.0.1
+
+# Progress bars
+tqdm>=4.66.0
+
+# Read audio duration from .m4a without ffmpeg
+mutagen>=1.47.0
